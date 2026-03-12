@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Food | Community Food Bank</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2e7d32;
+            --primary-green-dark: #1b5e20;
+            --primary-green-light: #4caf50;
+            --primary-green-soft: #e8f5e9;
+            --accent-yellow: #ffd54f;
+            --accent-yellow-dark: #ffb300;
+            --text-dark: #1e293b;
+            --text-medium: #475569;
+            --text-light: #94a3b8;
+            --text-white: #ffffff;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --error: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        /* Header/Navigation */
+        .header {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+            padding: 1rem 0;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent-yellow);
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .logo small {
+            font-size: 0.8rem;
+            display: block;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-yellow);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-nav {
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav-login {
+            color: var(--text-white);
+            border: 2px solid var(--text-white);
+        }
+
+        .btn-nav-login:hover {
+            background: var(--text-white);
+            color: var(--primary-green);
+        }
+
+        .btn-nav-register {
+            background: var(--accent-yellow);
+            color: var(--text-dark);
+        }
+
+        .btn-nav-register:hover {
+            background: var(--accent-yellow-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+            border-radius: 30px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            color: var(--text-white);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-title span {
+            color: var(--accent-yellow);
+            display: block;
+        }
+
+        .hero-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn-hero {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .btn-hero-primary {
+            background: var(--accent-yellow);
+            color: var(--text-dark);
+        }
+
+        .btn-hero-primary:hover {
+            background: var(--accent-yellow-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-hero-secondary {
+            background: transparent;
+            color: var(--text-white);
+            border: 2px solid var(--text-white);
+        }
+
+        .btn-hero-secondary:hover {
+            background: var(--text-white);
+            color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: var(--bg-white);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-white);
+            border: 3px solid var(--text-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: 700;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .step-circle.active {
+            border-color: var(--primary-green);
+            background: var(--primary-green);
+            color: var(--text-white);
+        }
+
+        .step-circle.completed {
+            border-color: var(--success);
+            background: var(--success);
+            color: var(--text-white);
+        }
+
+        .step-label {
+            font-weight: 600;
+            color: var(--text-medium);
+        }
+
+        .step-label.active {
+            color: var(--primary-green);
+        }
+
+        /* Form Container */
+        .form-container {
+            background: var(--bg-white);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: var(--shadow-xl);
+            margin-bottom: 3rem;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .form-header h2 {
+            font-size: 2.2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--text-medium);
+            font-size: 1.1rem;
+        }
+
+        /* Food Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-card {
+            background: var(--bg-white);
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 2rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary-green);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-card.selected {
+            border-color: var(--primary-green);
+            background: var(--primary-green-soft);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-count {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Food Items Grid */
+        .food-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .food-item-card {
+            background: var(--bg-white);
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .food-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-green);
+        }
+
+        .food-item-card.selected {
+            border-color: var(--primary-green);
+            background: var(--primary-green-soft);
+        }
+
+        .food-item-image {
+            height: 160px;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .food-item-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--success);
+            color: var(--text-white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .food-item-content {
+            padding: 1.5rem;
+        }
+
+        .food-item-title {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .food-item-desc {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .food-item-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #e2e8f0;
+            background: var(--bg-white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-green);
+            color: var(--text-white);
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 0.25rem;
+        }
+
+        /* Selected Items */
+        .selected-items {
+            background: var(--bg-light);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .selected-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .selected-header h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+        }
+
+        .selected-count {
+            background: var(--primary-green);
+            color: var(--text-white);
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        .selected-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .selected-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--bg-white);
+            border-radius: 12px;
+        }
+
+        .selected-item-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .selected-item-icon {
+            font-size: 1.5rem;
+        }
+
+        .selected-item-details h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .selected-item-details p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .selected-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .remove-item {
+            color: var(--error);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .remove-item:hover {
+            transform: scale(1.1);
+        }
+
+        /* Delivery Form */
+        .delivery-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            grid-column: span 2;
+        }
+
+        .form-group.half {
+            grid-column: span 1;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group label i {
+            color: var(--primary-green);
+            margin-right: 0.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.1);
+        }
+
+        /* Summary Section */
+        .summary-section {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+            border-radius: 20px;
+            padding: 2rem;
+            color: var(--text-white);
+            margin-bottom: 2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 1.5rem;
+            background: var(--accent-yellow);
+            color: var(--text-dark);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-yellow-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .submit-btn i {
+            font-size: 1.3rem;
+        }
+
+        /* Success Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-white);
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 500px;
+            text-align: center;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-icon {
+            font-size: 5rem;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .modal-text {
+            color: var(--text-medium);
+            margin-bottom: 2rem;
+        }
+
+        .modal-btn {
+            padding: 1rem 3rem;
+            background: var(--primary-green);
+            color: var(--text-white);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            background: var(--primary-green-dark);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: var(--text-white);
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent-yellow);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-yellow);
+            color: var(--text-dark);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .delivery-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.half {
+                grid-column: span 2;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-heart"></i>
+                <span>Community<br><small>Food Bank</small></span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="request-food.html" class="active">Request Food</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="nav-buttons">
+                <a href="login.html" class="btn-nav btn-nav-login">Login</a>
+                <a href="register.html" class="btn-nav btn-nav-register">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Hero Section with your exact text -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Helping hands and <span>healthy food</span>
+                </h1>
+                <p class="hero-text">
+                    Helping hands and healthy food for families in need. Join us in the fight against hunger.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#request-form" class="btn-hero btn-hero-primary">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        Request Food
+                    </a>
+                    <a href="#how-it-works" class="btn-hero btn-hero-secondary">
+                        <i class="fas fa-search"></i>
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-container">
+            <div class="progress-steps">
+                <div class="progress-step">
+                    <div class="step-circle active">1</div>
+                    <div class="step-label active">Select Food</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Delivery Details</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Confirmation</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Request Form -->
+        <div class="form-container" id="request-form">
+            <div class="form-header">
+                <h2>Request Food Assistance</h2>
+                <p>Select the items your family needs. All services are free and confidential.</p>
+            </div>
+
+            <!-- Food Categories -->
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-dark);">
+                <i class="fas fa-tags" style="color: var(--primary-green); margin-right: 0.5rem;"></i>
+                Browse by Category
+            </h3>
+            
+            <div class="categories-grid">
+                <div class="category-card" onclick="selectCategory('vegetables')" id="cat-vegetables">
+                    <div class="category-icon">🥕</div>
+                    <div class="category-name">Fresh Vegetables</div>
+                    <div class="category-count">12 items</div>
+                </div>
+                <div class="category-card" onclick="selectCategory('fruits')" id="cat-fruits">
+                    <div class="category-icon">🍎</div>
+                    <div class="category-name">Fresh Fruits</div>
+                    <div class="category-count">8 items</div>
+                </div>
+                <div class="category-card" onclick="selectCategory('dairy')" id="cat-dairy">
+                    <div class="category-icon">🥛</div>
+                    <div class="category-name">Dairy & Eggs</div>
+                    <div class="category-count">6 items</div>
+                </div>
+                <div class="category-card" onclick="selectCategory('bakery')" id="cat-bakery">
+                    <div class="category-icon">🍞</div>
+                    <div class="category-name">Bakery Items</div>
+                    <div class="category-count">5 items</div>
+                </div>
+                <div class="category-card" onclick="selectCategory('protein')" id="cat-protein">
+                    <div class="category-icon">🥩</div>
+                    <div class="category-name">Protein</div>
+                    <div class="category-count">7 items</div>
+                </div>
+                <div class="category-card" onclick="selectCategory('canned')" id="cat-canned">
+                    <div class="category-icon">🥫</div>
+                    <div class="category-name">Canned Goods</div>
+                    <div class="category-count">15 items</div>
+                </div>
+            </div>
+
+            <!-- Food Items Grid -->
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-dark);">
+                <i class="fas fa-apple-alt" style="color: var(--primary-green); margin-right: 0.5rem;"></i>
+                Available Items
+            </h3>
+
+            <div class="food-items-grid" id="foodItemsGrid">
+                <!-- Vegetables -->
+                <div class="food-item-card" data-category="vegetables" onclick="selectItem(this)">
+                    <div class="food-item-image">
+                        🥕
+                        <span class="food-item-badge">In Stock</span>
+                    </div>
+                    <div class="food-item-content">
+                        <h4 class="food-item-title">Fresh Carrots</h4>
+                        <p class="food-item-desc">Organic carrots, 2lb bag</p>
+                        <div class="food-item-meta">
+                            <span><i class="far fa-clock"></i> Fresh daily</span>
+                            <span>Limit: 2</span>
+                        </div>
+                        <div class="quantity-selector" onclick="event.stopPropagation()">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="text" class="quantity-input" value="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-item-card" data-category="vegetables" onclick="selectItem(this)">
+                    <div class="food-item-image">
+                        🥦
+                        <span class="food-item-badge">In Stock</span>
+                    </div>
+                    <div class="food-item-content">
+                        <h4 class="food-item-title">Fresh Broccoli</h4>
+                        <p class="food-item-desc">Farm fresh broccoli, 1 head</p>
+                        <div class="food-item-meta">
+                            <span><i class="far fa-clock"></i> Fresh daily</span>
+                            <span>Limit: 3</span>
+                        </div>
+                        <div class="quantity-selector" onclick="event.stopPropagation()">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="text" class="quantity-input" value="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-item-card" data-category="vegetables" onclick="selectItem(this)">
+                    <div class="food-item-image">
+                        🍅
+                        <span class="food-item-badge">In Stock</span>
+                    </div>
+                    <div class="food-item-content">
+                        <h4 class="food-item-title">Roma Tomatoes</h4>
+                        <p class="food-item-desc">Fresh tomatoes, 1lb pack</p>
+                        <div class="food-item-meta">
+                            <span><i class="far fa-clock"></i> Fresh daily</span>
+                            <span>Limit: 2</span>
+                        </div>
+                        <div class="quantity-selector" onclick="event.stopPropagation()">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="text" class="quantity-input" value="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fruits -->
+                <div class="food-item-card" data-category="fruits" onclick="selectItem(this)">
+                    <div class="food-item-image">
+                        🍎
+                        <span class="food-item-badge">In Stock</span>
+                    </div>
+                    <div class="food-item-content">
+                        <h4 class="food-item-title">Fresh Apples</h4>
+                        <p class="food-item-desc">Red delicious, 3lb bag</p>
+                        <div class="food-item-meta">
+                            <span><i class="far fa-clock"></i> Fresh daily</span>
+                            <span>Limit: 2</span>
+                        </div>
+                        <div class="quantity-selector" onclick="event.stopPropagation()">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="text" class="quantity-input" value="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-item-card" data-category="fruits" onclick="selectItem(this)">
+                    <div class="food-item-image">
+                        🍌
+                        <span class="food-item-badge">In Stock</span>
+                    </div>
+                    <div class="food-item-content">
+                        <h4 class="food-item-title">Bananas</h4>
+                        <p class="food-item-desc">Fresh bananas, 2lb bunch</p>
+                        <div class="food-item-meta">
+                            <span><i class="far fa-clock"></i> Fresh daily</span>
+                            <span>Limit: 2</span>
+                        </div>
+                        <div class="quantity-selector" onclick="event.stopPropagation()">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="text" class="quantity-input" value="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-item-card" data-category="fruits" onclick="selectItem(this)">
+                    <div class="food-item-image">
+                        🍊
+                        <span class="food-item-badge">In Stock</span>
+                    </div>
+                    <div class="food-item-content">
+                        <h4 class="food-item-title">Oranges</h4>
+                        <p class="food-item-desc">Fresh oranges, 3lb bag</p>
+                        <div class="food-item-meta">
+                            <span><i class="far fa-clock"></i> Fresh daily</span>
+                            <span>Limit: 2</span>
+                        </div>
+                        <div class="quantity-selector" onclick="event.stopPropagation()">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="text" class="quantity-input" value="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dairy -->
+                <div class="food-item-card" data-category="dairy" onclick="selectItem(this)">
+                    <div class="food-item-image">
+                        🥛
+                        <span class="food-item-badge">In Stock</span>
+                    </div>
+                    <div class="food-item-content">
+                        <h4 class="food-item-title">Fresh Milk</h4>
+                        <p class="food-item-desc">Whole milk, 1 gallon</p>
+                        <div class="food-item-meta">
+                            <span><i class="far fa-clock"></i> Fresh daily</span>
+                            <span>Limit: 2</span>
+                        </div>
+                        <div class="quantity-selector" onclick="event.stopPropagation()">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="text" class="quantity-input" value="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-item-card" data-category="dairy" onclick="selectItem(this)">
+                    <div class="food-item-image">
+                        🧀
+                        <span class="food-item-badge">In Stock</span>
+                    </div>
+                    <div class="food-item-content">
+                        <h4 class="food-item-title">Cheese Block</h4>
+                        <p class="food-item-desc">Cheddar cheese, 8oz</p>
+                        <div class="food-item-meta">
+                            <span><i class="far fa-clock"></i> Fresh daily</span>
+                            <span>Limit: 2</span>
+                        </div>
+                        <div class="quantity-selector" onclick="event.stopPropagation()">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="text" class="quantity-input" value="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-item-card" data-category="dairy" onclick="selectItem(this)">
+                    <div class="food-item-image">
+                        🥚
+                        <span class="food-item-badge">In Stock</span>
+                    </div>
+                    <div class="food-item-content">
+                        <h4 class="food-item-title">Eggs</h4>
+                        <p class="food-item-desc">Grade A eggs, 1 dozen</p>
+                        <div class="food-item-meta">
+                            <span><i class="far fa-clock"></i> Fresh daily</span>
+                            <span>Limit: 2</span>
+                        </div>
+                        <div class="quantity-selector" onclick="event.stopPropagation()">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="text" class="quantity-input" value="0" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selected Items Summary -->
+            <div class="selected-items" id="selectedItems">
+                <div class="selected-header">
+                    <h3><i class="fas fa-shopping-basket" style="color: var(--primary-green); margin-right: 0.5rem;"></i>Your Selected Items</h3>
+                    <span class="selected-count" id="selectedCount">0 items</span>
+                </div>
+                <div class="selected-list" id="selectedList">
+                    <p style="color: var(--text-light); text-align: center; padding: 2rem;">
+                        <i class="fas fa-box-open" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i>
+                        No items selected yet. Click on items above to add them.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Delivery Information -->
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-dark);">
+                <i class="fas fa-truck" style="color: var(--primary-green); margin-right: 0.5rem;"></i>
+                Delivery Information
+            </h3>
+
+            <div class="delivery-form">
+                <div class="form-group half">
+                    <label><i class="fas fa-user"></i> First Name</label>
+                    <input type="text" class="form-control" placeholder="Enter first name" id="firstName">
+                </div>
+                <div class="form-group half">
+                    <label><i class="fas fa-user"></i> Last Name</label>
+                    <input type="text" class="form-control" placeholder="Enter last name" id="lastName">
+                </div>
+                <div class="form-group half">
+                    <label><i class="fas fa-phone"></i> Phone Number</label>
+                    <input type="tel" class="form-control" placeholder="(555) 123-4567" id="phone">
+                </div>
+                <div class="form-group half">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" class="form-control" placeholder="your@email.com" id="email">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Street Address</label>
+                    <input type="text" class="form-control" placeholder="123 Main St" id="address">
+                </div>
+                <div class="form-group half">
+                    <label><i class="fas fa-city"></i> City</label>
+                    <input type="text" class="form-control" placeholder="City" id="city">
+                </div>
+                <div class="form-group half">
+                    <label><i class="fas fa-map"></i> ZIP Code</label>
+                    <input type="text" class="form-control" placeholder="12345" id="zip">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> Preferred Pickup Date</label>
+                    <input type="date" class="form-control" id="pickupDate">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> Preferred Pickup Time</label>
+                    <select class="form-control" id="pickupTime">
+                        <option value="">Select a time</option>
+                        <option value="9-11">9:00 AM - 11:00 AM</option>
+                        <option value="11-1">11:00 AM - 1:00 PM</option>
+                        <option value="1-3">1:00 PM - 3:00 PM</option>
+                        <option value="3-5">3:00 PM - 5:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-notes-medical"></i> Special Notes (Optional)</label>
+                    <textarea class="form-control" rows="3" placeholder="Any special requirements or notes..." id="notes"></textarea>
+                </div>
+            </div>
+
+            <!-- Summary Section -->
+            <div class="summary-section">
+                <h3 style="margin-bottom: 1.5rem; color: var(--text-white);">Request Summary</h3>
+                <div class="summary-row">
+                    <span>Items Selected:</span>
+                    <span id="summaryItems">0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Estimated Weight:</span>
+                    <span id="summaryWeight">0 lbs</span>
+                </div>
+                <div class="summary-row">
+                    <span>Family Size:</span>
+                    <span id="summaryFamily">1 person</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total Items:</span>
+                    <span id="summaryTotal">0</span>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button class="submit-btn" onclick="submitRequest()">
+                <i class="fas fa-hand-holding-heart"></i>
+                Submit Food Request
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="modal-title">Thank You!</h2>
+            <p class="modal-text">
+                Your food request has been submitted successfully.<br>
+                You will receive a confirmation email with pickup details.
+            </p>
+            <button class="modal-btn" onclick="closeModal()">Continue</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Community Food Bank</h3>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">
+                    Helping hands and healthy food for families in need.
+                </p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="request-food.html">Request Food</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Get Involved</h3>
+                <ul>
+                    <li><a href="#">Volunteer</a></li>
+                    <li><a href="#">Donate Food</a></li>
+                    <li><a href="#">Partner With Us</a></li>
+                    <li><a href="#">Fundraise</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Main St, City</li>
+                    <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                    <li><i class="fas fa-envelope"></i> info@foodbank.org</li>
+                    <li><i class="fas fa-clock"></i> Mon-Fri: 9am-5pm</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Community Food Bank. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Selected items array
+        let selectedItems = [];
+
+        // Select category
+        function selectCategory(category) {
+            // Remove selected class from all categories
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked category
+            document.getElementById(`cat-${category}`).classList.add('selected');
+            
+            // Filter items by category
+            filterItemsByCategory(category);
+        }
+
+        // Filter items by category
+        function filterItemsByCategory(category) {
+            const items = document.querySelectorAll('.food-item-card');
+            
+            items.forEach(item => {
+                if (item.dataset.category === category || category === 'all') {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Select/deselect item
+        function selectItem(element) {
+            element.classList.toggle('selected');
+            
+            const itemName = element.querySelector('.food-item-title').textContent;
+            const quantityInput = element.querySelector('.quantity-input');
+            
+            if (element.classList.contains('selected')) {
+                quantityInput.value = '1';
+                addToSelectedItems(element, 1);
+            } else {
+                quantityInput.value = '0';
+                removeFromSelectedItems(itemName);
+            }
+            
+            updateSelectedCount();
+        }
+
+        // Update quantity
+        function updateQuantity(btn, change) {
+            const card = btn.closest('.food-item-card');
+            const input = btn.parentElement.querySelector('.quantity-input');
+            let value = parseInt(input.value) + change;
+            
+            if (value < 0) value = 0;
+            
+            // Check limits (assuming max 3)
+            if (value > 3) value = 3;
+            
+            input.value = value;
+            
+            if (value > 0) {
+                card.classList.add('selected');
+                addToSelectedItems(card, value);
+            } else {
+                card.classList.remove('selected');
+                const itemName = card.querySelector('.food-item-title').textContent;
+                removeFromSelectedItems(itemName);
+            }
+            
+            updateSelectedCount();
+        }
+
+        // Add item to selected list
+        function addToSelectedItems(card, quantity) {
+            const itemName = card.querySelector('.food-item-title').textContent;
+            const itemIcon = card.querySelector('.food-item-image').textContent.trim().charAt(0);
+            
+            // Check if item already exists
+            const existingItem = selectedItems.find(item => item.name === itemName);
+            
+            if (existingItem) {
+                existingItem.quantity = quantity;
+            } else {
+                selectedItems.push({
+                    name: itemName,
+                    icon: itemIcon,
+                    quantity: quantity
+                });
+            }
+            
+            updateSelectedList();
+        }
+
+        // Remove item from selected list
+        function removeFromSelectedItems(itemName) {
+            selectedItems = selectedItems.filter(item => item.name !== itemName);
+            updateSelectedList();
+        }
+
+        // Update selected items list display
+        function updateSelectedList() {
+            const selectedList = document.getElementById('selectedList');
+            const selectedCount = document.getElementById('selectedCount');
+            
+            if (selectedItems.length === 0) {
+                selectedList.innerHTML = '<p style="color: var(--text-light); text-align: center; padding: 2rem;"><i class="fas fa-box-open" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i>No items selected yet. Click on items above to add them.</p>';
+                selectedCount.textContent = '0 items';
+                return;
+            }
+            
+            let html = '';
+            let totalItems = 0;
+            
+            selectedItems.forEach(item => {
+                totalItems += item.quantity;
+                html += `
+                    <div class="selected-item">
+                        <div class="selected-item-info">
+                            <span class="selected-item-icon">${item.icon}</span>
+                            <div class="selected-item-details">
+                                <h4>${item.name}</h4>
+                                <p>Quantity: ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div class="selected-item-actions">
+                            <span style="font-weight: 600;">${item.quantity}</span>
+                            <i class="fas fa-times remove-item" onclick="removeItem('${item.name}')"></i>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            selectedList.innerHTML = html;
+            selectedCount.textContent = `${totalItems} items`;
+            
+            // Update summary
+            document.getElementById('summaryItems').textContent = selectedItems.length;
+            document.getElementById('summaryTotal').textContent = totalItems;
+            
+            // Update weight estimate (assuming average 2lbs per item)
+            document.getElementById('summaryWeight').textContent = (totalItems * 2) + ' lbs';
+        }
+
+        // Remove specific item
+        function removeItem(itemName) {
+            selectedItems = selectedItems.filter(item => item.name !== itemName);
+            
+            // Update corresponding card
+            document.querySelectorAll('.food-item-card').forEach(card => {
+                const title = card.querySelector('.food-item-title').textContent;
+                if (title === itemName) {
+                    card.classList.remove('selected');
+                    card.querySelector('.quantity-input').value = '0';
+                }
+            });
+            
+            updateSelectedList();
+            updateSelectedCount();
+        }
+
+        // Update selected count
+        function updateSelectedCount() {
+            const total = selectedItems.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('selectedCount').textContent = total + ' items';
+        }
+
+        // Update family size summary
+        document.getElementById('familySize')?.addEventListener('change', function() {
+            const size = this.value;
+            document.getElementById('summaryFamily').textContent = size + ' person' + (size > 1 ? 's' : '');
+        });
+
+        // Submit request
+        function submitRequest() {
+            // Validate form
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const address = document.getElementById('address').value;
+            const city = document.getElementById('city').value;
+            const zip = document.getElementById('zip').value;
+            const pickupDate = document.getElementById('pickupDate').value;
+            const pickupTime = document.getElementById('pickupTime').value;
+            
+            if (!firstName || !lastName || !phone || !email || !address || !city || !zip || !pickupDate || !pickupTime) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            if (selectedItems.length === 0) {
+                alert('Please select at least one food item');
+                return;
+            }
+            
+            // Show success modal
+            document.getElementById('successModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+            // Redirect to home or dashboard
+            window.location.href = 'index.html';
+        }
+
+        // Initialize - show all items
+        window.onload = function() {
+            filterItemsByCategory('all');
+            
+            // Set minimum date for pickup to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('pickupDate').min = tomorrow.toISOString().split('T')[0];
+        };
+    </script>
+</body>
+</html>
